@@ -1,0 +1,28 @@
+_format_version: "3.0"
+
+services:
+  # --- Auth (Public) ---
+  - name: auth-service
+    url: http://auth-service.service.consul:3000
+    routes:
+      - name: auth-route
+        paths:
+          - /auth
+
+  # --- Data (Protected) ---
+  - name: data-service
+    url: http://data-service.service.consul:3000
+    routes:
+      - name: data-route
+        paths:
+          - /api
+    plugins:
+      - name: jwt # Blocks access without token
+
+consumers:
+  - username: app-user
+    jwt_secrets:
+      - key: "secret-id"    # Need to find the way to hide this tried to use vault but failed
+        secret: "secret-key" 
+          
+
